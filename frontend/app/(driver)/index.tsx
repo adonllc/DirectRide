@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
-import { View, Text, TouchableOpacity, StyleSheet, ScrollView, Switch, ActivityIndicator, RefreshControl } from 'react-native';
+import { View, Text, TouchableOpacity, StyleSheet, ScrollView, Switch, ActivityIndicator, RefreshControl, Alert } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useAuth } from '../../src/context/AuthContext';
 import { api } from '../../src/api';
@@ -124,13 +124,15 @@ export default function DriverDashboard() {
           <View style={styles.recentSection}>
             <Text style={styles.sectionTitle}>Recent Rides</Text>
             {earnings.recent_rides.slice(0, 3).map((ride: any) => (
-              <View key={ride.ride_id} style={styles.recentRide}>
+              <TouchableOpacity key={ride.ride_id} style={styles.recentRide} activeOpacity={0.7}
+                onPress={() => Alert.alert('Ride Details', `Route: ${ride.pickup?.address} → ${ride.dropoff?.address}\nFare: $${ride.actual_fare?.toFixed(2)}\nDistance: ${ride.distance_km} km\nDate: ${new Date(ride.completed_at || ride.created_at).toLocaleDateString()}`)}>
                 <View style={{ flex: 1 }}>
                   <Text style={styles.recentRoute}>{ride.pickup?.address} → {ride.dropoff?.address}</Text>
                   <Text style={styles.recentDate}>{new Date(ride.completed_at || ride.created_at).toLocaleDateString()}</Text>
                 </View>
                 <Text style={styles.recentFare}>${ride.actual_fare?.toFixed(2)}</Text>
-              </View>
+                <Ionicons name="chevron-forward" size={16} color={Colors.muted} />
+              </TouchableOpacity>
             ))}
           </View>
         )}

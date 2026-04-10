@@ -13,6 +13,10 @@ export default function RootLayout() {
         <Stack.Screen name="(driver)" />
         <Stack.Screen name="(admin)" />
         <Stack.Screen name="ride/[id]" options={{ presentation: 'modal' }} />
+        <Stack.Screen name="payment-methods" options={{ presentation: 'modal' }} />
+        <Stack.Screen name="safety" options={{ presentation: 'modal' }} />
+        <Stack.Screen name="help-support" options={{ presentation: 'modal' }} />
+        <Stack.Screen name="terms-privacy" options={{ presentation: 'modal' }} />
       </Stack>
     </AuthProvider>
   );

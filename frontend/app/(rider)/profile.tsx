@@ -15,6 +15,13 @@ export default function RiderProfile() {
     router.replace('/');
   };
 
+  const menuItems = [
+    { icon: 'card', label: 'Payment Methods', route: '/payment-methods', testId: 'menu-payment-methods' },
+    { icon: 'shield-checkmark', label: 'Safety', route: '/safety', testId: 'menu-safety' },
+    { icon: 'help-circle', label: 'Help & Support', route: '/help-support', testId: 'menu-help-support' },
+    { icon: 'document-text', label: 'Terms & Privacy', route: '/terms-privacy', testId: 'menu-terms-privacy' },
+  ];
+
   return (
     <SafeAreaView style={styles.container}>
       <ScrollView contentContainerStyle={styles.content}>
@@ -32,26 +39,19 @@ export default function RiderProfile() {
         </View>
 
         <View style={styles.menuSection}>
-          <View style={styles.menuItem}>
-            <Ionicons name="card" size={22} color={Colors.primary} />
-            <Text style={styles.menuText}>Payment Methods</Text>
-            <Ionicons name="chevron-forward" size={20} color={Colors.muted} />
-          </View>
-          <View style={styles.menuItem}>
-            <Ionicons name="shield-checkmark" size={22} color={Colors.primary} />
-            <Text style={styles.menuText}>Safety</Text>
-            <Ionicons name="chevron-forward" size={20} color={Colors.muted} />
-          </View>
-          <View style={styles.menuItem}>
-            <Ionicons name="help-circle" size={22} color={Colors.primary} />
-            <Text style={styles.menuText}>Help & Support</Text>
-            <Ionicons name="chevron-forward" size={20} color={Colors.muted} />
-          </View>
-          <View style={styles.menuItem}>
-            <Ionicons name="document-text" size={22} color={Colors.primary} />
-            <Text style={styles.menuText}>Terms & Privacy</Text>
-            <Ionicons name="chevron-forward" size={20} color={Colors.muted} />
-          </View>
+          {menuItems.map((item) => (
+            <TouchableOpacity
+              key={item.route}
+              testID={item.testId}
+              style={styles.menuItem}
+              onPress={() => router.push(item.route as any)}
+              activeOpacity={0.6}
+            >
+              <Ionicons name={item.icon as any} size={22} color={Colors.primary} />
+              <Text style={styles.menuText}>{item.label}</Text>
+              <Ionicons name="chevron-forward" size={20} color={Colors.muted} />
+            </TouchableOpacity>
+          ))}
         </View>
 
         <TouchableOpacity testID="logout-btn" style={styles.logoutBtn} onPress={handleLogout}>

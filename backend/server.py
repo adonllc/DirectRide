@@ -148,6 +148,12 @@ class DemandPredictionRequest(BaseModel):
     lat: float = 40.7580
     lng: float = -73.9855
 
+class UpdateProfileRequest(BaseModel):
+    name: Optional[str] = None
+    phone: Optional[str] = None
+    vehicle_info: Optional[str] = None
+    license_number: Optional[str] = None
+
 # ─── AUTH ROUTES ───
 auth_router = APIRouter(prefix="/auth", tags=["auth"])
 
@@ -206,6 +212,19 @@ async def get_me(user=Depends(get_current_user)):
 @auth_router.post("/logout")
 async def logout():
     return {"message": "Logged out"}
+
+@auth_router.put("/profile")
+async def update_profile(req: UpdateProfileRequest, user=Depends(get_current_user)):
+    update = {}
+    if req.name is not None: update["name"] = req.name
+    if req.phone is not None: update["phone"] = req.phone
+    if req.vehicle_info is not None: update["vehicle_info"] = req.vehicle_info
+    if req.license_number is not None: update["license_number"] = req.license_number
+    if not update:
+        raise HTTPException(400, "Nothing to update")
+    await db.users.update_one({"user_id": user["user_id"]}, {"$set": update})
+    updated = await db.users.find_one({"user_id": user["user_id"]}, {"_id": 0, "password_hash": 0})
+    return updated
 
 @auth_router.post("/google-session")
 async def google_session(request: Request):
@@ -322,6 +341,16 @@ async def get_ride(ride_id: str, user=Depends(get_current_user)):
     if not ride:
         raise HTTPException(404, "Ride not found")
     return ride
+
+@ride_router.post("/{ride_id}/cancel")
+async def cancel_ride(ride_id: str, user=Depends(get_current_user)):
+    ride = await db.rides.find_one({"ride_id": ride_id, "rider_id": user["user_id"],
+                                     "status": {"$in": ["pending", "accepted"]}}, {"_id": 0})
+    if not ride:
+        raise HTTPException(404, "Ride not found or cannot be cancelled")
+    await db.rides.update_one({"ride_id": ride_id},
+        {"$set": {"status": "cancelled", "completed_at": datetime.now(timezone.utc).isoformat()}})
+    return {"message": "Ride cancelled"}
 
 # ─── DRIVER ROUTES ───
 driver_router = APIRouter(prefix="/driver", tags=["driver"])
