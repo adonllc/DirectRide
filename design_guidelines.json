@@ -1,0 +1,64 @@
+{
+  "theme": "Light",
+  "archetype": "4 (Swiss & High-Contrast)",
+  "design_philosophy": "Functional beauty with high-contrast elements to emphasize transparent pricing and 100% driver commission. No dark-pattern UX. Clean lines, generous padding, and strict grid hierarchies.",
+  "colors": {
+    "background": "#FFFFFF",
+    "foreground": "#09090B",
+    "primary": "#002FA7",
+    "primary_foreground": "#FFFFFF",
+    "accent_yellow": "#FACC15",
+    "accent_green": "#22C55E",
+    "surface_glass": "rgba(255, 255, 255, 0.7)",
+    "border": "rgba(0, 0, 0, 0.1)"
+  },
+  "typography": {
+    "heading_font": "Outfit",
+    "body_font": "Manrope",
+    "heading_weights": "600, 700",
+    "body_weights": "400, 500",
+    "letter_spacing_headings": "-0.02em",
+    "scale": {
+      "h1": "text-4xl sm:text-5xl",
+      "h2": "text-2xl sm:text-3xl",
+      "h3": "text-xl sm:text-2xl",
+      "body": "text-base",
+      "small": "text-sm uppercase tracking-[0.2em]"
+    }
+  },
+  "layout_and_spacing": {
+    "container_padding": "p-6 sm:p-8",
+    "bento_gap": "gap-6",
+    "card_radius": "rounded-2xl",
+    "surface_strategy": "Crystal Glassmorphism for map overlays (backdrop-blur-xl bg-white/70 border-white/40). Flat solid backgrounds with 1px border for dashboard metrics."
+  },
+  "components": {
+    "buttons": "Square or slightly rounded (rounded-md), high contrast, primary color or stark black.",
+    "inputs": "Shadcn defaults with custom focus ring (ring-2 ring-primary).",
+    "map_overlays": "Floating cards anchored to bottom (mobile) or left sidebar (desktop).",
+    "badges": "100% to Driver badge uses accent_green text and subtle green bg for trust."
+  },
+  "motion": {
+    "transitions": "transform 0.2s ease, opacity 0.2s ease",
+    "hover_state": "-translate-y-1 shadow-lg border-black/20"
+  },
+  "image_urls": {
+    "driver_onboarding_hero": {
+      "url": "https://images.unsplash.com/photo-1628763512795-9d0fd318171d?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA2MDV8MHwxfHNlYXJjaHwyfHxtb2Rlcm4lMjBlbGVjdHJpYyUyMGNhciUyMGNpdHklMjBkcml2ZXJ8ZW58MHx8fHwxNzc1NzgwOTI0fDA&ixlib=rb-4.1.0&q=85",
+      "description": "Professional driver next to a modern electric car, representing the platform's high standards."
+    },
+    "driver_avatar_placeholder": {
+      "url": "https://images.unsplash.com/photo-1533382716971-8c02309057ba?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzF8MHwxfHNlYXJjaHwzfHxwcm9mZXNzaW9uYWwlMjB0YXhpJTIwZHJpdmVyJTIwcG9ydHJhaXR8ZW58MHx8fHwxNzc1NzgwOTIzfDA&ixlib=rb-4.1.0&q=85",
+      "description": "Professional driver portrait for profile mocks."
+    }
+  },
+  "instructions_to_main_agent": [
+    "Use standard React/Tailwind/Shadcn setup for the web views (assume the mobile app is a responsive web-view or PWA wrapper for the MVP).",
+    "Implement 'Crystal Glass' style for map overlays (e.g., Rider booking flow floating over a simulated map container).",
+    "Use 'Bento Grid' for the Driver Earnings dashboard and Admin panel.",
+    "All interactive elements MUST have `data-testid` (e.g., `data-testid=\"book-ride-button\"`).",
+    "Include '100% goes to driver' messaging prominently in the booking flow.",
+    "Install Google Fonts 'Outfit' and 'Manrope'.",
+    "Install 'lucide-react' for icons."
+  ]
+}
