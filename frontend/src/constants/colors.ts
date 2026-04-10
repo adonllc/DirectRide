@@ -1,0 +1,16 @@
+export const Colors = {
+  background: '#FFFFFF',
+  foreground: '#09090B',
+  primary: '#002FA7',
+  primaryForeground: '#FFFFFF',
+  accentYellow: '#FACC15',
+  accentGreen: '#22C55E',
+  accentRed: '#EF4444',
+  surfaceGlass: 'rgba(255, 255, 255, 0.85)',
+  border: 'rgba(0, 0, 0, 0.08)',
+  borderStrong: 'rgba(0, 0, 0, 0.15)',
+  muted: '#71717A',
+  mutedBg: '#F4F4F5',
+  cardBg: '#FAFAFA',
+  shadow: '#000000',
+};
